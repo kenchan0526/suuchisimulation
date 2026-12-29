@@ -37,7 +37,7 @@ const KIND_META: Record<
   },
 };
 
-const QUICK_HINTS = ['応力', 'SI単位', '問1-1', '偶奇', '安全率'];
+const QUICK_HINTS = ['準備中', '第1章', '第2章'];
 
 /**
  * テキスト内の検索語一致箇所を <mark> でハイライトする
@@ -232,7 +232,7 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
                 「{query.trim()}」に一致する結果が見つかりませんでした
               </div>
               <p className="text-xs text-slate-500">
-                問題番号（例：問1-6、4-2）や公式名・型番で検索してみてください。
+                現在は教材コンテンツ準備中です。章名や「準備中」などのキーワードで検索できます。
               </p>
               <div className="flex flex-wrap justify-center gap-1.5">
                 {QUICK_HINTS.map((hint) => (

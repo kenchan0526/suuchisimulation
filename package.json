@@ -1,8 +1,8 @@
 {
-  "name": "study-app-template",
+  "name": "suuchisimulation",
   "private": true,
-  "version": "1.0.2",
-  "description": "大学試験対策 Webアプリ 汎用テンプレート（オフライン対応PWA・KaTeX・演習モード・A4印刷対応）",
+  "version": "1.1.0",
+  "description": "数値シミュレーション ステップ解法＆試験対策問題集（オフライン対応PWA・KaTeX・演習モード・A4印刷対応）",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1,7 +1,9 @@
-# 試験対策 Webアプリ 汎用テンプレート（study-app-template）
+# 数値シミュレーション ステップ解法＆試験対策問題集（suuchisimulation）
 
-大学の計算・設計・暗記系科目の試験対策アプリを、短時間かつ高品質に量産するためのテンプレートリポジトリです。  
-オフライン完全対応 PWA・KaTeX 数式描画・演習モード・A4 印刷最適化・iOS PWA 印刷ガイド・バージョン履歴管理・Vitest 自動検証を標準搭載しています。
+数値シミュレーションの試験対策向け Web アプリです。  
+オフライン完全対応 PWA・KaTeX 数式描画・演習モード・A4 印刷最適化・iOS PWA 印刷ガイド・バージョン履歴管理・Vitest 自動検証を備えています。
+
+> **現在のステータス：** 骨格・専用アイコン・各ビューの準備中表示を構築済みです。講義資料・過去問が `_materials/` に追加され次第、各章の問題・公式シート・再現性ステップ解法・頻出表を順次実装します。
 
 ## 主な機能
 
@@ -13,31 +15,17 @@
 - **全端末ハンバーガーメニュー＆変更履歴モーダル：** どの画面幅・スクロール位置からでも目次・ツール・更新履歴へアクセス可能
 - **自動品質ガード（Vitest）：** バージョン履歴一致、検索カタログ整合性、生テキスト数式混入チェック、印刷 URL テスト
 
-## 新しい科目で使う最短手順
+## 教材を追加する手順
 
-> **📄 手順マニュアル PDF：** GitHub テンプレート方式（パターンA）の詳細手順は **`MANUAL.pdf`**（編集用ソース：[`docs/manual.html`](docs/manual.html)）に A4 全 5 ページでまとめています。
+1. 講義資料・配布 PDF・画像・過去問をプロジェクト直下の `_materials/` フォルダへ配置します（`.gitignore` 済みのため Git には含まれません）。
+2. `PROMPTS.md` の手順または AI エージェントへの指示で、各章データ（`src/data/chapter*.tsx`）・公式シート・ステップ解法・頻出表を投入します。
+3. 以下の検証コマンドをすべて通したうえでコミット・プッシュします。
 
-1. **リポジトリを複製する**
-   - GitHub 上でこのリポジトリを「Template repository」に設定し、`Use this template` で新科目用リポジトリを作成（またはフォルダを別名コピー）。
-2. **依存関係を入れて動作確認**
-   ```bash
-   npm install
-   npm run dev
-   ```
-3. **科目設定を1ファイルで書き換える**
-   - `src/config/siteConfig.ts` の科目名・略称バッジ・`storagePrefix`（科目ごとに一意な英数字）・印刷タイトルを更新。
-   - `index.html` の `<title>` / `apple-mobile-web-app-title` と `vite.config.ts` の `manifest` を更新。
-   - `public/icon.svg`（および `pwa-192x192.png` / `pwa-512x512.png` / `apple-touch-icon.png`）を科目向けに差し替え。
-4. **教材データを流し込む**
-   - **`PROMPTS.md`** のコピペ用プロンプト（プロンプト 0 の Gemini 用原稿作成プロンプト〜プロンプト 5）を使って、講義資料・過去問から各章データ・公式シート・ステップ解法・頻出表を生成します。
-   - 元の PDF・画像・数表資料は `_materials/` に配置すると、Git に含めずに AI エージェントへ直接参照させられます（`.gitignore` 済み）。
-5. **検証してデプロイ**
-   ```bash
-   npm run lint
-   npm run test
-   npm run build
-   ```
-   GitHub へ push し、Vercel 等の静的ホスティングで公開してください。
+```bash
+npm run lint
+npm run test
+npm run build
+```
 
 ## ディレクトリ構成
 
@@ -48,7 +36,7 @@ src/
 ├── chapters/                   # 章ビュー（React.lazy で遅延ロード）
 ├── data/                       # 章別データ・目次メタ・検索カタログ・変更履歴・ステップ解法・頻出表
 ├── components/
-│   ├── common/                 # ProblemCard, GlossaryCard, PatternTable, StepGuidePage, ReferenceTablesPage 等
+│   ├── common/                 # ComingSoonCard, ProblemCard, GlossaryCard, StepGuidePage, ReferenceTablesPage 等
 │   ├── layout/                 # Header, Sidebar, SearchBox, ChapterNavFooter
 │   └── views/                  # FormulaSheetView, ReviewListView
 ├── context/                    # PracticeModeContext, ReviewMarkContext

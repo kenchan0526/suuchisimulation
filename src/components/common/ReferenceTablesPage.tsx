@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/siteConfig';
+import { ComingSoonCard } from './ComingSoonCard';
 import {
   filterReferenceTable,
   normalizeTableQuery,
@@ -34,7 +35,7 @@ export interface ReferenceTablesPageProps {
   onBackToStudy: () => void;
 }
 
-const QUICK_SEARCH_CHIPS = ['条件A', '条件B', 'MPa', 'S45C', 'SUS304'];
+const QUICK_SEARCH_CHIPS: string[] = [];
 
 function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -61,7 +62,7 @@ function renderHighlightedText(text: string, query: string): React.ReactNode {
 }
 
 /**
- * 頻出表タブ（教科書第2版 第5・6章 ＆ 講義資料 全主要数表・検索・A4印刷対応）
+ * 頻出表タブ（教科書・講義資料の主要数表・検索・A4印刷対応）
  */
 const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
   onBackToStudy,
@@ -343,7 +344,7 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
           <span>問題集に戻る</span>
         </button>
         <span className="text-xs font-semibold text-slate-500">
-          教科書・講義資料 主要数表テンプレート
+          数値シミュレーション 教科書・講義資料 主要数表
         </span>
       </div>
 
@@ -358,13 +359,17 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
           <div className="space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-400/20 border border-sky-200/35 text-sky-100">
               <Table2 className="w-3.5 h-3.5" />
-              REFERENCE TABLES ／ 全{REFERENCE_TABLES.length}数表
+              {REFERENCE_TABLES.length > 0
+                ? `REFERENCE TABLES ／ 全${REFERENCE_TABLES.length}数表`
+                : 'REFERENCE TABLES ／ 準備中'}
             </span>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug">
               頻出表（主要数表・検索・A4印刷）
             </h2>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
-              教科書・講義資料の主要数表をここに収録します。キーワードや条件でのリアルタイム絞り込み・ハイライト・スマホ先頭列固定・A4印刷（複数ページ見出し繰り返し）に対応しています。
+              {REFERENCE_TABLES.length > 0
+                ? '教科書・講義資料の主要数表をここに収録しています。キーワードや条件でのリアルタイム絞り込み・ハイライト・スマホ先頭列固定・A4印刷（複数ページ見出し繰り返し）に対応しています。'
+                : '講義資料の投入後、数値シミュレーションで頻出の数表・係数表・誤差比較表をここに収録します（現在準備中）。'}
             </p>
           </div>
 
@@ -492,98 +497,115 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
         )}
       </section>
 
-      {/* カテゴリ切替タブ（印刷非表示） */}
-      <nav
-        aria-label="頻出表 カテゴリ切替"
-        className="print:hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-3 flex flex-wrap items-center gap-2"
-      >
-        <button
-          type="button"
-          onClick={() => setSelectedCategory('all')}
-          className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
-            selectedCategory === 'all'
-              ? 'bg-navy-800 text-white border-navy-800 shadow-sm'
-              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-          }`}
-        >
-          すべて表示
-        </button>
-
-        {REFERENCE_TABLE_CATEGORIES.map((cat) => {
-          const active = selectedCategory === cat.id;
-          return (
+      {REFERENCE_TABLES.length === 0 ? (
+        <ComingSoonCard
+          id="tables-coming-soon"
+          title="頻出表は現在準備中です"
+          description="講義資料や過去問がまだ登録されていないため、各種数表・係数表・手法比較表はこれから作成します。"
+          plannedItems={[
+            '誤差・有効桁・安定条件などの基礎まとめ表',
+            '数値計算法の比較・係数表（検索・ハイライト対応）',
+            'A4印刷（大規模表の見出し行自動繰り返し）',
+          ]}
+        />
+      ) : (
+        <>
+          {/* カテゴリ切替タブ（印刷非表示） */}
+          <nav
+            aria-label="頻出表 カテゴリ切替"
+            className="print:hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-3 flex flex-wrap items-center gap-2"
+          >
             <button
-              key={cat.id}
               type="button"
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
-                active
-                  ? `${cat.badgeBgClass} text-white border-transparent shadow-sm`
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+              onClick={() => setSelectedCategory('all')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                selectedCategory === 'all'
+                  ? 'bg-navy-800 text-white border-navy-800 shadow-sm'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
               }`}
             >
-              {cat.label}
+              すべて表示
             </button>
-          );
-        })}
-      </nav>
 
-      {/* クイック検索・ハイライトバー（印刷非表示） */}
-      <section className="print:hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
-          <div className="relative flex-1 min-w-0">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="キーワード・条件・型番を検索（例：条件A, MPa, S45C）"
-              aria-label="頻出表クイック検索"
-              className="w-full pl-9 pr-9 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-xs sm:text-sm text-slate-800 transition-all"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="検索をクリア"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
+            {REFERENCE_TABLE_CATEGORIES.map((cat) => {
+              const active = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                    active
+                      ? `${cat.badgeBgClass} text-white border-transparent shadow-sm`
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* クイック検索・ハイライトバー（印刷非表示） */}
+          <section className="print:hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
+              <div className="relative flex-1 min-w-0">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="キーワード・条件・手法名を検索"
+                  aria-label="頻出表クイック検索"
+                  className="w-full pl-9 pr-9 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-xs sm:text-sm text-slate-800 transition-all"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="検索をクリア"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="text-xs font-semibold text-slate-600 shrink-0 whitespace-nowrap">
+                表示：<strong className="text-navy-900">{filteredResults.length}</strong> 表 ／{' '}
+                <strong className="text-navy-900">{totalMatchedRows}</strong> 行
+              </div>
+            </div>
+
+            {QUICK_SEARCH_CHIPS.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-bold text-slate-400 mr-1">
+                  検索例:
+                </span>
+                {QUICK_SEARCH_CHIPS.map((chip) => {
+                  const active =
+                    normalizeTableQuery(searchQuery) ===
+                    normalizeTableQuery(chip);
+                  return (
+                    <button
+                      key={chip}
+                      type="button"
+                      onClick={() => setSearchQuery(active ? '' : chip)}
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-amber-100 border-amber-400 text-amber-950'
+                          : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-sky-50 hover:border-sky-300 hover:text-sky-900'
+                      }`}
+                    >
+                      {chip}
+                    </button>
+                  );
+                })}
+              </div>
             )}
-          </div>
+          </section>
 
-          <div className="text-xs font-semibold text-slate-600 shrink-0 whitespace-nowrap">
-            表示：<strong className="text-navy-900">{filteredResults.length}</strong> 表 ／{' '}
-            <strong className="text-navy-900">{totalMatchedRows}</strong> 行
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-bold text-slate-400 mr-1">
-            検索例:
-          </span>
-          {QUICK_SEARCH_CHIPS.map((chip) => {
-            const active = normalizeTableQuery(searchQuery) === normalizeTableQuery(chip);
-            return (
-              <button
-                key={chip}
-                type="button"
-                onClick={() => setSearchQuery(active ? '' : chip)}
-                className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold border transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-amber-100 border-amber-400 text-amber-950'
-                    : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-sky-50 hover:border-sky-300 hover:text-sky-900'
-                }`}
-              >
-                {chip}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 数表カード一覧 */}
+          {/* 数表カード一覧 */}
       {filteredResults.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
           <p className="text-sm font-bold text-slate-700">
@@ -750,6 +772,8 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
             );
           })}
         </div>
+      )}
+        </>
       )}
     </div>
   );

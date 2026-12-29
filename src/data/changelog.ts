@@ -19,6 +19,29 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.1.0',
+    date: '2026-12-29',
+    title: '数値シミュレーション版として初期構築（準備中構成・専用アイコン追加）',
+    changes: [
+      {
+        category: 'feature',
+        text: 'サイト設定・HTMLメタ情報・PWAマニフェスト・storagePrefix を数値シミュレーション仕様へ更新',
+      },
+      {
+        category: 'feature',
+        text: '共通の「準備中」カード（ComingSoonCard）を追加し、各章・公式シート・ステップ解法・頻出表を講義資料投入待ちの状態へ整理',
+      },
+      {
+        category: 'feature',
+        text: '数値シミュレーション専用の SVG / PNG アプリアイコン（180x180 / 192x192 / 512x512）を生成・差し替え',
+      },
+      {
+        category: 'improve',
+        text: '旧テンプレートのサンプルデータ・残骸文言を除去し、空データ状態に対応した検索カタログ・自動テストへ更新',
+      },
+    ],
+  },
+  {
     version: '1.0.2',
     date: '2026-12-29',
     title: 'GitHubテンプレート運用マニュアルPDFを追加',

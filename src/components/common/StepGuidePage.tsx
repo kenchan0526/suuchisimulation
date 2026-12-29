@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/siteConfig';
+import { ComingSoonCard } from './ComingSoonCard';
 import { STEP_GUIDE_FIELDS } from '../../data/stepGuideData';
 import {
   buildStepGuidePrintUrl,
@@ -33,8 +34,8 @@ export interface StepGuidePageProps {
 }
 
 /**
- * 再現性ステップ解法まとめ（完全版・全8分野・A4印刷対応）
- * - 分野切替タブ（全8分野まとめ／各分野個別表示）
+ * 再現性ステップ解法まとめ（A4印刷対応）
+ * - 分野切替タブ（全分野まとめ／各分野個別表示）
  * - A4印刷 / PDF保存（印刷対象切替・分野ごと改ページデフォルトON・iOS PWA Safariガイド対応）
  */
 const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
@@ -81,7 +82,7 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
   const copiedTimerRef = useRef<number | null>(null);
   const beforePrintCleanupRef = useRef<(() => void) | null>(null);
 
-  // 「全8分野まとめ表示」タブ選択時は自動的に全8分野印刷とする
+  // 「全分野まとめ表示」タブ選択時は自動的に全分野印刷とする
   const effectivePrintScope: StepGuidePrintScope =
     selectedFieldId === 'all' ? 'all' : printScope;
 
@@ -300,7 +301,9 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
             <p className="text-[8pt] text-slate-600 mt-0.5">
               {SITE_CONFIG.academicYearLabel} ／{' '}
               {effectivePrintScope === 'all'
-                ? `全${STEP_GUIDE_FIELDS.length}分野収録`
+                ? STEP_GUIDE_FIELDS.length > 0
+                  ? `全${STEP_GUIDE_FIELDS.length}分野収録`
+                  : '準備中'
                 : `抜粋：${selectedFieldTitle}`}
             </p>
           </div>
@@ -332,7 +335,7 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
           </button>
         ) : (
           <span className="text-xs font-semibold text-slate-500">
-            全8分野 ／ 教授ルール完全準拠・A4印刷対応
+            講義資料準拠・A4印刷対応
           </span>
         )}
       </div>
@@ -348,13 +351,17 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
           <div className="space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-400/20 border border-indigo-200/35 text-indigo-100">
               <ListChecks className="w-3.5 h-3.5" />
-              STEP GUIDE ／ 全{STEP_GUIDE_FIELDS.length}分野
+              {STEP_GUIDE_FIELDS.length > 0
+                ? `STEP GUIDE ／ 全${STEP_GUIDE_FIELDS.length}分野`
+                : 'STEP GUIDE ／ 準備中'}
             </span>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug">
               再現性ステップ解法まとめ
             </h2>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
-              到達度評価試験の全計算・設計分野について「使う値・参照表 → 計算式 → 出力値 → ミス防止・検算」の再現手順を1ページに集約しました。そのままA4で印刷／PDF保存して持ち込み・直前確認に活用できます。
+              {STEP_GUIDE_FIELDS.length > 0
+                ? '到達度評価試験の全計算・設計分野について「使う値・参照表 → 計算式 → 出力値 → ミス防止・検算」の再現手順を1ページに集約しました。そのままA4で印刷／PDF保存して持ち込み・直前確認に活用できます。'
+                : '講義資料の投入後、各計算・アルゴリズム分野の「使う値 → 計算式 → 出力値 → ミス防止・検算」の再現手順をここに集約します（現在準備中）。'}
             </p>
           </div>
 
@@ -391,7 +398,9 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
                     : 'text-slate-200 hover:bg-white/10'
                 }`}
               >
-                全{STEP_GUIDE_FIELDS.length}分野をまとめて印刷
+                {STEP_GUIDE_FIELDS.length > 0
+                  ? `全${STEP_GUIDE_FIELDS.length}分野をまとめて印刷`
+                  : '全分野をまとめて印刷'}
               </button>
             </div>
 
@@ -510,47 +519,60 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
         )}
       </section>
 
-      {/* 分野切替タブ（ピル型・印刷非表示） */}
-      <nav
-        aria-label="ステップ解法 分野切替"
-        className="print:hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-3 flex flex-wrap items-center gap-2"
-      >
-        <button
-          type="button"
-          onClick={() => handleSelectField('all')}
-          className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
-            selectedFieldId === 'all'
-              ? 'bg-navy-800 text-white border-navy-800 shadow-sm'
-              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-          }`}
-        >
-          全{STEP_GUIDE_FIELDS.length}分野まとめ表示
-        </button>
-
-        {STEP_GUIDE_FIELDS.map((field) => {
-          const active = selectedFieldId === field.id;
-          return (
+      {/* 分野切替タブ／準備中カード */}
+      {STEP_GUIDE_FIELDS.length === 0 ? (
+        <ComingSoonCard
+          id="step-guide-coming-soon"
+          title="再現性ステップ解法まとめは現在準備中です"
+          description="講義資料や過去問がまだ登録されていないため、各分野の手順カード・早見ミニ表はこれから作成します。"
+          plannedItems={[
+            '出題パターン別の「使う値 → 計算式 → 出力値」再現手順',
+            '丸め規則・収束判定・検算ポイントの整理',
+            'A4印刷／PDF保存（分野ごと改ページ対応）',
+          ]}
+        />
+      ) : (
+        <>
+          <nav
+            aria-label="ステップ解法 分野切替"
+            className="print:hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-3 flex flex-wrap items-center gap-2"
+          >
             <button
-              key={field.id}
               type="button"
-              onClick={() => handleSelectField(field.id)}
-              className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
-                active
-                  ? `${field.badgeBgClass} text-white border-transparent shadow-sm`
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+              onClick={() => handleSelectField('all')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                selectedFieldId === 'all'
+                  ? 'bg-navy-800 text-white border-navy-800 shadow-sm'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
               }`}
             >
-              <span>
-                {field.circleNumber}
-                {field.shortLabel}
-              </span>
+              全{STEP_GUIDE_FIELDS.length}分野まとめ表示
             </button>
-          );
-        })}
-      </nav>
 
-      {/* 各分野カード本体 */}
-      <div className="space-y-6 print:space-y-3">
+            {STEP_GUIDE_FIELDS.map((field) => {
+              const active = selectedFieldId === field.id;
+              return (
+                <button
+                  key={field.id}
+                  type="button"
+                  onClick={() => handleSelectField(field.id)}
+                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                    active
+                      ? `${field.badgeBgClass} text-white border-transparent shadow-sm`
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                  }`}
+                >
+                  <span>
+                    {field.circleNumber}
+                    {field.shortLabel}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* 各分野カード本体 */}
+          <div className="space-y-6 print:space-y-3">
         {fieldsToRender.map((field) => {
           // 画面上は選択中のみ表示（印刷対象が all のときは他分野に hidden print:block）
           const hiddenOnScreen =
@@ -738,7 +760,9 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
             </article>
           );
         })}
-      </div>
+          </div>
+        </>
+      )}
     </div>
   );
 };

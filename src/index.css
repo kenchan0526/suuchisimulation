@@ -233,7 +233,7 @@ svg .math-var {
     filter: none !important;
   }
 
-  /* 再現性ステップ解法まとめ（全8分野・A4縦高密度レイアウト） */
+  /* 再現性ステップ解法まとめ（A4縦高密度レイアウト） */
   .step-guide-root {
     display: block !important;
     overflow: visible !important;

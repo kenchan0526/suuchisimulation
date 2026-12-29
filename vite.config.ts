@@ -55,10 +55,10 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
       manifest: {
-        name: '【科目名】 ステップ解法',
-        short_name: '試験対策',
+        name: '数値シミュレーション ステップ解法',
+        short_name: '数値シミュ',
         description:
-          '再現性のあるステップ解法マニュアル ／ 試験対策問題集（オフライン対応PWA）',
+          '数値シミュレーション 再現性のあるステップ解法マニュアル ／ 試験対策問題集（オフライン対応PWA）',
         theme_color: '#102a43',
         background_color: '#f8fafc',
         display: 'standalone',

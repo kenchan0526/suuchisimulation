@@ -477,28 +477,34 @@ export const Header: React.FC<HeaderProps> = ({
                         {currentChapter.toc.problemSectionTitle ??
                           'Section 2：問題一覧'}
                       </div>
-                      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                        {currentChapter.toc.problemItems.map((prob) => {
-                          const isCurrent = activeAnchorId === prob.id;
-                          const marked = isMarked(prob.id);
-                          return (
-                            <button
-                              key={prob.id}
-                              type="button"
-                              onClick={() => handleMobileItemClick(prob.id)}
-                              className={`relative px-2.5 py-2 rounded-lg text-xs font-bold text-center border transition-colors truncate cursor-pointer ${
-                                isCurrent
-                                  ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                                  : marked
-                                    ? 'bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100'
-                                    : 'bg-white text-navy-800 border-slate-200 hover:bg-navy-50'
-                              }`}
-                            >
-                              {prob.numberLabel}
-                            </button>
-                          );
-                        })}
-                      </div>
+                      {currentChapter.toc.problemItems.length === 0 ? (
+                        <div className="px-3 py-2.5 rounded-lg bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500">
+                          収録問題は現在準備中です
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                          {currentChapter.toc.problemItems.map((prob) => {
+                            const isCurrent = activeAnchorId === prob.id;
+                            const marked = isMarked(prob.id);
+                            return (
+                              <button
+                                key={prob.id}
+                                type="button"
+                                onClick={() => handleMobileItemClick(prob.id)}
+                                className={`relative px-2.5 py-2 rounded-lg text-xs font-bold text-center border transition-colors truncate cursor-pointer ${
+                                  isCurrent
+                                    ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                                    : marked
+                                      ? 'bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100'
+                                      : 'bg-white text-navy-800 border-slate-200 hover:bg-navy-50'
+                                }`}
+                              >
+                                {prob.numberLabel}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
                   </>
                 ) : (
