@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vercel
+src.zip
+
+# 授業資料・過去問PDFなどのローカル資料（Git管理外）
+_materials/

@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest';
+import { CHAPTERS_META } from '../data/chaptersMeta';
+import { SEARCH_CATALOG, searchCatalog } from '../data/searchIndex';
+
+describe('目次・検索カタログ整合性', () => {
+  it('CHAPTERS_META と SEARCH_CATALOG の ID が重複なく整合している', () => {
+    const catalogIds = SEARCH_CATALOG.map((e) => e.id);
+    expect(new Set(catalogIds).size).toBe(catalogIds.length);
+
+    const catalogIdSet = new Set(catalogIds);
+    for (const ch of CHAPTERS_META) {
+      for (const item of [...ch.toc.manualItems, ...ch.toc.problemItems]) {
+        expect(catalogIdSet.has(item.id)).toBe(true);
+      }
+    }
+  });
+
+  it('searchCatalog がキーワードで該当項目を返す', () => {
+    expect(searchCatalog('応力').some((e) => e.id === 'q1-1')).toBe(true);
+    expect(searchCatalog('SI単位').some((e) => e.id === 'g2-2')).toBe(true);
+  });
+});

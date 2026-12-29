@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>試験対策 Webアプリ 作成・公開マニュアル（GitHub テンプレート方式）</title>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 11mm 12mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        color: #1e293b;
+        font-family: "Yu Gothic UI", "Meiryo", "Hiragino Sans", sans-serif;
+        font-size: 9.1pt;
+        line-height: 1.5;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      /* Cover / Top banner */
+      .hero {
+        background: linear-gradient(135deg, #162c49 0%, #1e3a5f 60%, #0f766e 100%);
+        color: #ffffff;
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin-bottom: 12px;
+      }
+
+      .hero-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 7.8pt;
+        letter-spacing: 0.04em;
+        color: #cbd5e1;
+        margin-bottom: 5px;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #f8fafc;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 7.4pt;
+      }
+
+      .hero h1 {
+        margin: 0 0 4px 0;
+        font-size: 16.5pt;
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: 0.01em;
+      }
+
+      .hero p {
+        margin: 0;
+        font-size: 8.6pt;
+        color: #e2e8f0;
+      }
+
+      /* Running page mini header */
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1.5px solid #1e3a5f;
+        padding-bottom: 4px;
+        margin-bottom: 10px;
+        font-size: 7.8pt;
+        color: #475569;
+      }
+
+      .page-header strong {
+        color: #1e3a5f;
+        font-size: 8.3pt;
+      }
+
+      /* Section titles */
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 10.6pt;
+        font-weight: 800;
+        color: #1e3a5f;
+        border-left: 4px solid #0f766e;
+        padding: 2px 0 2px 8px;
+        margin: 10px 0 6px 0;
+      }
+
+      /* Overall flow strip */
+      .flow-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        margin: 6px 0 10px 0;
+        break-inside: avoid;
+      }
+
+      .flow-item {
+        border: 1px solid #cbd5e1;
+        border-top: 3px solid #1e3a5f;
+        border-radius: 6px;
+        padding: 6px 7px;
+        background: #f8fafc;
+        position: relative;
+      }
+
+      .flow-item.once {
+        border-top-color: #b45309;
+        background: #fffbeb;
+      }
+
+      .flow-item.accent {
+        border-top-color: #0f766e;
+        background: #f0fdfa;
+      }
+
+      .flow-num {
+        font-size: 7pt;
+        font-weight: 800;
+        color: #1e3a5f;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .flow-item.once .flow-num {
+        color: #b45309;
+      }
+
+      .flow-item.accent .flow-num {
+        color: #0f766e;
+      }
+
+      .flow-label {
+        font-size: 8.2pt;
+        font-weight: 700;
+        color: #0f172a;
+        margin-top: 1px;
+        line-height: 1.25;
+      }
+
+      .flow-sub {
+        font-size: 7pt;
+        color: #475569;
+        margin-top: 2px;
+        line-height: 1.25;
+      }
+
+      /* Step Card */
+      .step-card {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 10px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .step-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #1e3a5f;
+        color: #ffffff;
+        padding: 6px 11px;
+      }
+
+      .step-head.once {
+        background: #92400e;
+      }
+
+      .step-head.teal {
+        background: #0f766e;
+      }
+
+      .step-head-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .step-pill {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        font-size: 7.4pt;
+        font-weight: 800;
+        padding: 1px 7px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .step-title {
+        font-size: 10.2pt;
+        font-weight: 800;
+        margin: 0;
+      }
+
+      .step-tag {
+        font-size: 7.2pt;
+        background: #f8fafc;
+        color: #1e3a5f;
+        font-weight: 700;
+        padding: 1px 7px;
+        border-radius: 4px;
+        white-space: nowrap;
+      }
+
+      .step-head.once .step-tag {
+        color: #92400e;
+      }
+
+      .step-head.teal .step-tag {
+        color: #0f766e;
+      }
+
+      .step-body {
+        padding: 8px 12px 9px 12px;
+        background: #ffffff;
+      }
+
+      .step-body p {
+        margin: 0 0 5px 0;
+      }
+
+      .step-body ol,
+      .step-body ul {
+        margin: 4px 0 6px 0;
+        padding-left: 18px;
+      }
+
+      .step-body li {
+        margin-bottom: 3.5px;
+      }
+
+      /* Code blocks */
+      code {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 8.1pt;
+        background: #f1f5f9;
+        color: #0f172a;
+        padding: 0.5px 4px;
+        border-radius: 3px;
+        border: 1px solid #e2e8f0;
+      }
+
+      pre {
+        margin: 5px 0 6px 0;
+        padding: 7px 10px;
+        background: #0f172a;
+        color: #e2e8f0;
+        border-radius: 6px;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 7.8pt;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        word-break: break-all;
+        break-inside: avoid;
+      }
+
+      pre .comment {
+        color: #94a3b8;
+      }
+
+      pre .cmd {
+        color: #7dd3fc;
+      }
+
+      /* Callouts */
+      .callout {
+        border-radius: 6px;
+        padding: 6px 9px;
+        margin: 6px 0 2px 0;
+        font-size: 8.2pt;
+        line-height: 1.42;
+        break-inside: avoid;
+      }
+
+      .callout-warn {
+        background: #fffbeb;
+        border: 1px solid #fcd34d;
+        border-left: 4px solid #b45309;
+        color: #78350f;
+      }
+
+      .callout-info {
+        background: #f0fdfa;
+        border: 1px solid #99f6e4;
+        border-left: 4px solid #0f766e;
+        color: #134e4a;
+      }
+
+      .callout-navy {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-left: 4px solid #1e3a5f;
+        color: #1e293b;
+      }
+
+      .callout strong {
+        font-weight: 800;
+      }
+
+      /* Tables */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8pt;
+        margin: 4px 0 6px 0;
+        break-inside: avoid;
+      }
+
+      th {
+        background: #1e3a5f;
+        color: #ffffff;
+        font-weight: 700;
+        text-align: left;
+        padding: 4.5px 7px;
+        border: 1px solid #1e3a5f;
+      }
+
+      th.teal {
+        background: #0f766e;
+        border-color: #0f766e;
+      }
+
+      td {
+        padding: 4.2px 7px;
+        border: 1px solid #cbd5e1;
+        vertical-align: top;
+      }
+
+      tr:nth-child(even) td {
+        background: #f8fafc;
+      }
+
+      /* Hybrid loop visual */
+      .hybrid-box {
+        display: grid;
+        grid-template-columns: 1fr 22px 1fr 22px 1fr;
+        align-items: stretch;
+        gap: 4px;
+        margin: 6px 0 8px 0;
+        break-inside: avoid;
+      }
+
+      .hybrid-col {
+        border: 1.5px solid #cbd5e1;
+        border-radius: 7px;
+        padding: 7px 8px;
+        background: #f8fafc;
+      }
+
+      .hybrid-col.gemini {
+        border-color: #0f766e;
+        background: #f0fdfa;
+      }
+
+      .hybrid-col.agy {
+        border-color: #1e3a5f;
+        background: #eff6ff;
+      }
+
+      .hybrid-col.check {
+        border-color: #b45309;
+        background: #fffbeb;
+      }
+
+      .hybrid-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13pt;
+        font-weight: 800;
+        color: #64748b;
+      }
+
+      .hybrid-col h4 {
+        margin: 0 0 3px 0;
+        font-size: 8.4pt;
+        font-weight: 800;
+        color: #0f172a;
+      }
+
+      .hybrid-col p {
+        margin: 0;
+        font-size: 7.5pt;
+        color: #334155;
+        line-height: 1.38;
+      }
+
+      /* Two column layout */
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-bottom: 6px;
+        break-inside: avoid;
+      }
+
+      .mini-card {
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 7px 9px;
+        background: #f8fafc;
+      }
+
+      .mini-card h4 {
+        margin: 0 0 4px 0;
+        font-size: 8.6pt;
+        font-weight: 800;
+        color: #1e3a5f;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 2px;
+      }
+
+      .mini-card ul,
+      .mini-card ol {
+        margin: 0;
+        padding-left: 16px;
+        font-size: 7.9pt;
+      }
+
+      .mini-card li {
+        margin-bottom: 2.5px;
+      }
+
+      /* Checklist */
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 4px 0 8px 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px 10px;
+      }
+
+      .checklist li {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 5.5px 8px;
+        background: #f8fafc;
+        font-size: 8pt;
+        line-height: 1.38;
+      }
+
+      .chk-box {
+        width: 12px;
+        height: 12px;
+        border: 1.5px solid #1e3a5f;
+        border-radius: 2px;
+        flex-shrink: 0;
+        margin-top: 2px;
+        background: #ffffff;
+      }
+
+      .chk-num {
+        font-weight: 800;
+        color: #0f766e;
+      }
+
+      .footer-note {
+        margin-top: 10px;
+        border-top: 1px solid #cbd5e1;
+        padding-top: 6px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 7.4pt;
+        color: #64748b;
+      }
+
+      .badge-inline {
+        display: inline-block;
+        padding: 0 5px;
+        border-radius: 4px;
+        font-size: 7.2pt;
+        font-weight: 700;
+        background: #e2e8f0;
+        color: #1e293b;
+        vertical-align: middle;
+      }
+
+      .badge-inline.navy {
+        background: #1e3a5f;
+        color: #ffffff;
+      }
+
+      .badge-inline.teal {
+        background: #0f766e;
+        color: #ffffff;
+      }
+
+      .badge-inline.amber {
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fcd34d;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== PAGE 1 ==================== -->
+    <div class="hero">
+      <div class="hero-meta">
+        <span>study-app-template 運用ドキュメント（パターンA専用）</span>
+        <span class="hero-badge">GitHub Template 方式・A4 印刷対応</span>
+      </div>
+      <h1>試験対策 Webアプリ 作成・公開マニュアル</h1>
+      <p>
+        大学講義・過去問から「オフラインPWA・KaTeX数式・演習モード・A4印刷」完備のWebアプリを量産するための標準手順書です。
+      </p>
+    </div>
+
+    <div class="section-title">全体フロー（初回のみ STEP 0 → 新科目ごとに STEP 1〜7）</div>
+    <div class="flow-grid">
+      <div class="flow-item once">
+        <div class="flow-num">STEP 0（初回のみ）</div>
+        <div class="flow-label">テンプレート登録</div>
+        <div class="flow-sub">GitHub に push し<br />Template 設定を ON</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">STEP 1</div>
+        <div class="flow-label">リポジトリ複製</div>
+        <div class="flow-sub">Use this template →<br />clone &amp; npm install</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">STEP 2</div>
+        <div class="flow-label">資料を配置</div>
+        <div class="flow-sub">Antigravity で開き<br />_materials/ に格納</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">STEP 3</div>
+        <div class="flow-label">科目初期設定</div>
+        <div class="flow-sub">PROMPTS.md の<br />プロンプト 1 を実行</div>
+      </div>
+      <div class="flow-item accent">
+        <div class="flow-num">STEP 4（各章繰返し）</div>
+        <div class="flow-label">原稿化＆章実装</div>
+        <div class="flow-sub">Gemini プロンプト 0 →<br />プロンプト 2 / 3</div>
+      </div>
+      <div class="flow-item accent">
+        <div class="flow-num">STEP 5</div>
+        <div class="flow-label">横断ページ生成</div>
+        <div class="flow-sub">公式・解法・頻出表<br />（プロンプト 4）</div>
+      </div>
+      <div class="flow-item accent">
+        <div class="flow-num">STEP 6</div>
+        <div class="flow-label">公開前の全面監査</div>
+        <div class="flow-sub">プロンプト 5 で<br />検算・崩れ総点検</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">STEP 7</div>
+        <div class="flow-label">公開＆PWA登録</div>
+        <div class="flow-sub">GitHub Push → Vercel<br />スマホ画面に追加</div>
+      </div>
+    </div>
+
+    <div class="section-title">事前準備（使うツール・アカウント）</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%">ツール / サービス</th>
+          <th style="width: 40%">用途</th>
+          <th style="width: 36%">確認ポイント</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>GitHub</strong></td>
+          <td>テンプレート保管・新科目コードのバージョン管理</td>
+          <td>サインイン済み・リポジトリ作成権限あり</td>
+        </tr>
+        <tr>
+          <td><strong>Vercel</strong></td>
+          <td>静的Webホスティング（無料枠で自動ビルド公開）</td>
+          <td>GitHub アカウントと連携済み</td>
+        </tr>
+        <tr>
+          <td><strong>Gemini</strong></td>
+          <td>講義スライド・過去問 PDF からの Markdown 原稿化</td>
+          <td>添付ファイル上限に合わせ「1章ずつ」投入</td>
+        </tr>
+        <tr>
+          <td><strong>Antigravity</strong></td>
+          <td>原稿のアプリ組み込み・SVG図解・検算・テスト実行</td>
+          <td>必ず新科目フォルダをワークスペースで開く</td>
+        </tr>
+        <tr>
+          <td><strong>Node.js / Git</strong></td>
+          <td>ローカル開発サーバー・lint / test / build・push</td>
+          <td>Windows は PowerShell 5.1 でコマンド実行</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="step-card" style="margin-top: 12px">
+      <div class="step-head once">
+        <div class="step-head-left">
+          <span class="step-pill">STEP 0</span>
+          <h2 class="step-title">study-app-template を GitHub テンプレートに登録する</h2>
+        </div>
+        <span class="step-tag">初回のみ（2科目目以降はスキップ）</span>
+      </div>
+      <div class="step-body">
+        <p>
+          手元のテンプレートフォルダ（<code>c:\Users\kenta\antigravity\projects\study-app-template</code>）を
+          GitHub 上の「Template repository」として登録しておくと、今後はブラウザのボタン1つで新科目を作れます。
+        </p>
+        <ol>
+          <li>
+            GitHub で <strong>「New repository」</strong> を開き、次の設定で<strong>空リポジトリ</strong>を作成する：
+            <ul>
+              <li>Repository name：<code>study-app-template</code>（分かりやすい任意名でOK）</li>
+              <li>公開設定：<strong>Private</strong>（または Public。個人用なら Private 推奨）</li>
+              <li>
+                <strong>「Add a README file」「.gitignore」「license」はすべてチェックしない</strong>（空のまま作成）
+              </li>
+            </ul>
+          </li>
+          <li>
+            PowerShell でローカルのテンプレートを GitHub へ初回 push する（<code>&lt;ユーザー名&gt;</code> は自分の GitHub ID）：
+            <pre><span class="cmd">cd</span> c:\Users\kenta\antigravity\projects\study-app-template
+<span class="cmd">git</span> remote add origin https://github.com/&lt;ユーザー名&gt;/study-app-template.git
+<span class="cmd">git</span> push -u origin main</pre>
+          </li>
+          <li>
+            GitHub の <code>study-app-template</code> ページを開き、<strong>「Settings」→「General」</strong> にある
+            <strong>「Template repository」</strong> のチェックボックスを <strong>ON</strong> にする。
+          </li>
+          <li>
+            リポジトリのトップ画面へ戻り、緑色の <strong>「Use this template」</strong> ボタンが表示されていれば登録完了！
+          </li>
+        </ol>
+        <div class="callout callout-warn">
+          <strong>注意：</strong> このステップは<strong>最初の1回だけ</strong>です。テンプレート本体を改修（機能追加・バグ修正）したいときだけ
+          <code>study-app-template</code> を編集して <code>git push</code> してください。各科目の教材は絶対にテンプレート本体へ入れません。
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-navy" style="margin-top: 8px">
+      <strong>同梱ドキュメントの役割：</strong>
+      このリポジトリには本マニュアル（<code>MANUAL.pdf</code> / <code>docs/manual.html</code>）のほか、コピペ用プロンプト集
+      <code>PROMPTS.md</code>、運用ルール <code>AGENTS.md</code>、変更履歴 <code>src/data/changelog.ts</code> が同梱されています。
+    </div>
+
+    <div class="footer-note">
+      <span>試験対策 Webアプリ 作成・公開マニュアル（パターンA：GitHub Template 方式）</span>
+      <span>1 / 5</span>
+    </div>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <div class="page-break"></div>
+    <div class="page-header" style="margin-bottom: 7px">
+      <strong>試験対策 Webアプリ 作成・公開マニュアル（GitHub Template 方式）</strong>
+      <span>STEP 1〜3：新科目立ち上げ・初期設定</span>
+    </div>
+
+    <div class="step-card" style="margin-bottom: 7px">
+      <div class="step-head" style="padding: 5px 11px">
+        <div class="step-head-left">
+          <span class="step-pill">STEP 1</span>
+          <h2 class="step-title">GitHub テンプレートから新科目リポジトリ作成＆Clone</h2>
+        </div>
+        <span class="step-tag">新科目ごとに毎回実施</span>
+      </div>
+      <div class="step-body" style="padding: 6px 12px 7px 12px">
+        <ol style="margin: 2px 0 4px 0">
+          <li style="margin-bottom: 2.5px">
+            GitHub で <code>study-app-template</code> を開き、右上の緑ボタン
+            <strong>「Use this template」→「Create a new repository」</strong> をクリックする。
+          </li>
+          <li style="margin-bottom: 2.5px">
+            新科目用の設定を入力して <strong>「Create repository」</strong> を押す：
+            <ul style="margin: 2px 0 3px 0">
+              <li style="margin-bottom: 1.5px">Repository name：英小文字・数字・ハイフン（例：<code>zairikigaku</code>、<code>netsurikigaku</code>）</li>
+              <li style="margin-bottom: 1.5px">「Include all branches」は OFF のままで OK</li>
+              <li style="margin-bottom: 1.5px">公開設定：講義内容に合わせて Private / Public を選択（Vercel 連携は Private でも無料利用可）</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 2px">
+            PowerShell で自分の PC へ clone し、依存パッケージを入れて初期起動を確認する：
+            <pre style="margin: 3px 0 4px 0; padding: 5.5px 9px"><span class="cmd">cd</span> c:\Users\kenta\antigravity\projects
+<span class="cmd">git</span> clone https://github.com/&lt;ユーザー名&gt;/&lt;新科目リポジトリ名&gt;.git
+<span class="cmd">cd</span> &lt;新科目リポジトリ名&gt;
+<span class="cmd">npm</span> install
+<span class="cmd">npm</span> run dev   <span class="comment"># 動作確認できたら Ctrl + C で停止</span></pre>
+          </li>
+        </ol>
+        <div class="callout callout-info" style="padding: 4.5px 9px; margin-top: 3px">
+          <strong>ポイント：</strong> <code>Use this template</code> で作ると、テンプレートの古い Git 履歴を引き継がず、
+          <strong>新科目専用のまっさらなリポジトリ</strong>としてスタートできます。
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" style="margin-bottom: 7px">
+      <div class="step-head" style="padding: 5px 11px">
+        <div class="step-head-left">
+          <span class="step-pill">STEP 2</span>
+          <h2 class="step-title">Antigravity で開き、_materials/ に資料を配置する</h2>
+        </div>
+        <span class="step-tag">ローカル限定・非公開</span>
+      </div>
+      <div class="step-body" style="padding: 6px 12px 7px 12px">
+        <ol style="margin: 2px 0 4px 0">
+          <li style="margin-bottom: 2.5px">
+            Antigravity で <code>c:\Users\kenta\antigravity\projects\&lt;新科目リポジトリ名&gt;</code> をワークスペースとして開く。
+          </li>
+          <li style="margin-bottom: 2px">
+            プロジェクト直下に <strong><code>_materials</code></strong> フォルダを作成し、原本資料をまとめて入れる。
+            <pre style="margin: 3px 0 4px 0; padding: 5.5px 9px">&lt;新科目リポジトリ名&gt;/
+├── _materials/               <span class="comment"># ← ここに配置（.gitignore 済みで GitHub に上がらない）</span>
+│   ├── week01_slide.pdf      <span class="comment"># 講義スライド PDF</span>
+│   ├── past_exam_2025.pdf    <span class="comment"># 過去問・解答 PDF</span>
+│   └── table_6_7.png         <span class="comment"># 教科書数表・図解の画像</span>
+├── src/
+├── PROMPTS.md
+└── AGENTS.md</pre>
+          </li>
+        </ol>
+        <div class="callout callout-warn" style="padding: 4.5px 9px; margin-top: 3px">
+          <strong>著作権・情報漏えい防止：</strong> <code>_materials/</code> は最初から <code>.gitignore</code> に登録されています。
+          念のため初回 <code>git status</code> で <code>_materials/</code> が追跡対象（Untracked files）に出ていないことを確認してください。
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" style="margin-bottom: 6px">
+      <div class="step-head" style="padding: 5px 11px">
+        <div class="step-head-left">
+          <span class="step-pill">STEP 3</span>
+          <h2 class="step-title">科目設定＆章構成のセットアップ（プロンプト 1）</h2>
+        </div>
+        <span class="step-tag">PROMPTS.md 使用</span>
+      </div>
+      <div class="step-body" style="padding: 6px 12px 7px 12px">
+        <p style="margin-bottom: 3px">
+          <code>PROMPTS.md</code> の <strong>「プロンプト 1」</strong> をコピーし、下表の <code>【 】</code> を書き換えて
+          Antigravity に送ります。先に骨組みだけ整えることで、以降の章実装がスムーズになります。
+        </p>
+        <table style="margin: 3px 0 4px 0; font-size: 7.8pt">
+          <thead>
+            <tr>
+              <th style="width: 24%; padding: 3.5px 6px">入力項目</th>
+              <th style="width: 31%; padding: 3.5px 6px">記入例</th>
+              <th style="width: 45%; padding: 3.5px 6px">重要な理由・注意点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 3px 6px"><strong>科目名</strong></td>
+              <td style="padding: 3px 6px">材料力学</td>
+              <td style="padding: 3px 6px">ヘッダータイトル・ブラウザタブ・印刷ヘッダーへ反映</td>
+            </tr>
+            <tr>
+              <td style="padding: 3px 6px"><strong>略称バッジ（2〜4文字）</strong></td>
+              <td style="padding: 3px 6px">材力 / SM</td>
+              <td style="padding: 3px 6px">モバイル幅ヘッダー・アイコン付近の識別表示に使用</td>
+            </tr>
+            <tr>
+              <td style="padding: 3px 6px"><strong>年度・試験名</strong></td>
+              <td style="padding: 3px 6px">2026年度 期末試験 対応</td>
+              <td style="padding: 3px 6px">サブタイトルや対象範囲の明確化（誤参照防止）</td>
+            </tr>
+            <tr>
+              <td style="padding: 3px 6px"><strong><code>storagePrefix</code></strong><br /><span class="badge-inline amber">必須・一意</span></td>
+              <td style="padding: 3px 6px"><code>zairikigaku_2026</code></td>
+              <td style="padding: 3px 6px">
+                英小文字・数字・アンダースコア。<strong>他科目と被ると復習マークや演習モード状態が混ざる</strong>ため必ず一意にする
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 3px 6px"><strong>章構成（ch1〜chN）</strong></td>
+              <td style="padding: 3px 6px">ch1：引張・圧縮 / 応力<br />ch2：はりの曲げ・たわみ</td>
+              <td style="padding: 3px 6px">サイドバー目次・<code>React.lazy</code> 分割・検索インデックスの骨格になる</td>
+            </tr>
+            <tr>
+              <td style="padding: 3px 6px"><strong>講義・教授の独自ルール</strong><br /><span class="badge-inline amber">最優先</span></td>
+              <td style="padding: 3px 6px">g = 9.8 m/s²、安全率 S = 2.0、<br />有効数字 3 桁、独自記号定義</td>
+              <td style="padding: 3px 6px">一般知識で上書きされないよう最初に宣言すると、後の手戻りが激減する</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size: 7.7pt; color: #334155; margin: 2px 0 0 0">
+          ※ この段階で Antigravity が <code>siteConfig.ts</code> / <code>index.html</code> / <code>vite.config.ts</code> /
+          <code>chaptersMeta.ts</code> / <code>App.tsx</code> / 各章の空テンプレートを作成し、lint・test・build 通過まで実施します。
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-note" style="margin-top: 6px">
+      <span>試験対策 Webアプリ 作成・公開マニュアル（パターンA：GitHub Template 方式）</span>
+      <span>2 / 5</span>
+    </div>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <div class="page-break"></div>
+    <div class="page-header">
+      <strong>試験対策 Webアプリ 作成・公開マニュアル（GitHub Template 方式）</strong>
+      <span>STEP 4〜5：教材作成・横断ページ生成</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head teal">
+        <div class="step-head-left">
+          <span class="step-pill">STEP 4</span>
+          <h2 class="step-title">1章ずつ教材を作成＆実装（ハイブリッド運用）</h2>
+        </div>
+        <span class="step-tag">章数ぶん繰り返し</span>
+      </div>
+      <div class="step-body">
+        <p>
+          <strong>全章まとめてではなく「1章ずつ」進める</strong>のが最も精度が高く手戻りも少ない進め方です。
+          資料の読解は Gemini、アプリ実装・SVG・検算は Antigravity に役割分担させます。
+        </p>
+
+        <div class="hybrid-box">
+          <div class="hybrid-col gemini">
+            <h4>① Gemini で原稿作成</h4>
+            <p>
+              <strong>1章分のスライド・過去問</strong>を添付し、<code>PROMPTS.md</code> の
+              <strong>「プロンプト 0」</strong>を実行。<br />
+              LaTeX数式・途中式・単位・数表全行・図解メモ付きの Markdown 原稿を出力。
+            </p>
+          </div>
+          <div class="hybrid-arrow">→</div>
+          <div class="hybrid-col agy">
+            <h4>② Antigravity で章実装</h4>
+            <p>
+              章タイプに応じて <strong>プロンプト 2</strong> または <strong>プロンプト 3</strong> を選び、
+              原稿を貼り付けて送信。<br />
+              必ず「原本は <code>_materials/○○.pdf</code>」と添えて図・数表を照合させる。
+            </p>
+          </div>
+          <div class="hybrid-arrow">→</div>
+          <div class="hybrid-col check">
+            <h4>③ 検算＆画面確認</h4>
+            <p>
+              数値計算は Antigravity がスクリプトで検算しテスト化。<br />
+              <code>npm run dev</code> でブラウザ表示・SVG文字重なり・演習モードのぼかしを確認して次の章へ。
+            </p>
+          </div>
+        </div>
+
+        <table style="margin-top: 4px">
+          <thead>
+            <tr>
+              <th class="teal" style="width: 24%">章のタイプ</th>
+              <th class="teal" style="width: 20%">使うプロンプト</th>
+              <th class="teal" style="width: 56%">実装される主な要素・コツ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>計算・解法・図解あり</strong></td>
+              <td><span class="badge-inline navy">プロンプト 2</span></td>
+              <td>
+                <code>&lt;StepFlowchart&gt;</code>、<code>&lt;ProblemCard&gt;</code>、<code>&lt;MathTex /&gt;</code>、インライン SVG
+                （横長は <code>&lt;ScrollableSvgBox&gt;</code>）、条件分岐表 <code>&lt;PatternTable&gt;</code>、検算テスト
+              </td>
+            </tr>
+            <tr>
+              <td><strong>語句暗記・一問一答</strong></td>
+              <td><span class="badge-inline teal">プロンプト 3</span></td>
+              <td>
+                <code>&lt;GlossaryCard&gt;</code> の 3 種別（<code>glossary</code> 語句 / <code>calculation</code> 基礎計算 /
+                <code>table</code> 表引き）。操作補助ツールはぼかし外の <code>extraTool</code> へ配置
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-warn">
+          <strong>【要確認】の扱い：</strong> Gemini の出力に「【要確認】」が残っていたり、図の矢印向き・表の桁が資料から判別できない箇所は、
+          <strong>推測で埋めずに Antigravity へも原本参照・要確認として伝える</strong>こと。
+          試験で誤った計算ルールを覚えるリスクを防げます。
+        </div>
+        <div class="callout callout-navy">
+          <strong>時短のコツ：</strong> Gemini に渡す資料が長すぎると数表の省略や丸めが起きやすくなります。
+          大きな数表はスクリーンショットまたは PDF ページを指定し、Antigravity へ <code>_materials/</code> から全行そのまま転記させると正確です。
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head teal">
+        <div class="step-head-left">
+          <span class="step-pill">STEP 5</span>
+          <h2 class="step-title">横断ページ（公式・解法・頻出表）の生成（プロンプト 4）</h2>
+        </div>
+        <span class="step-tag">全章が揃ってから実施</span>
+      </div>
+      <div class="step-body">
+        <p>
+          すべての章を実装し終えたら、<code>PROMPTS.md</code> の <strong>「プロンプト 4」</strong> を Antigravity に送ります。
+          各章データと <code>_materials/</code> の資料をもとに、以下の 3 つの横断ビューが完全版に更新されます。
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th class="teal" style="width: 24%">横断ページ</th>
+              <th class="teal" style="width: 30%">更新対象ファイル</th>
+              <th class="teal" style="width: 46%">収録内容と印刷仕様</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>公式シート</strong></td>
+              <td><code>FormulaSheetView.tsx</code></td>
+              <td>各章の主要公式・単位換算・基準値を高密度集約。<strong>章ごとに改ページ（A4 縦 1 ページ目安）</strong></td>
+            </tr>
+            <tr>
+              <td><strong>再現性ステップ解法</strong></td>
+              <td><code>src/data/stepGuideData.tsx</code></td>
+              <td>分野別の適用場面・参照資料・手順カード・検算ポイント・早見ミニ表。生 <code>$...$</code> 混入を自動検査</td>
+            </tr>
+            <tr>
+              <td><strong>頻出表</strong></td>
+              <td><code>src/data/referenceTablesData.tsx</code><br /><code>ReferenceTablesPage.tsx</code></td>
+              <td>主要数表を1桁の改変・省略なしで収録。検索・ハイライト・先頭列固定・大規模表の <code>thead</code> 自動繰り返し対応</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout callout-info">
+          <strong>不要なタブがある場合：</strong> 数表がほとんどない暗記科目では、送信時に
+          「<strong>頻出表タブは不要なのでヘッダーから非表示にして</strong>」と一言添えるだけで調整できます。
+          逆に頻出表を使う科目では、検索チップ（<code>QUICK_SEARCH_CHIPS</code>）も科目頻出語へ更新されます。
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>試験対策 Webアプリ 作成・公開マニュアル（パターンA：GitHub Template 方式）</span>
+      <span>3 / 5</span>
+    </div>
+
+    <!-- ==================== PAGE 4 ==================== -->
+    <div class="page-break"></div>
+    <div class="page-header">
+      <strong>試験対策 Webアプリ 作成・公開マニュアル（GitHub Template 方式）</strong>
+      <span>STEP 6〜7：品質監査・公開・スマホ登録・継続更新</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head">
+        <div class="step-head-left">
+          <span class="step-pill">STEP 6</span>
+          <h2 class="step-title">公開前の全面品質監査（プロンプト 5）</h2>
+        </div>
+        <span class="step-tag">編集禁止→承認後に修正</span>
+      </div>
+      <div class="step-body">
+        <p>
+          全コンテンツが完成したら、<code>PROMPTS.md</code> の <strong>「プロンプト 5」</strong> を Antigravity に送ります。
+          このプロンプトは<strong>2段階方式</strong>になっており、意図しない改変を防げます。
+        </p>
+        <ol>
+          <li>
+            <strong>第1ターン（監査レポートのみ・編集禁止）：</strong>
+            計算・単位・記号混同・章間用語ズレ・SVG見切れ・演習モード漏れ・検索漏れ・A4印刷・PWAプリキャッシュを総点検し、
+            重要度（高/中/低）付きのレポートと「確認待ち事項」が提示される。
+          </li>
+          <li>
+            <strong>第2ターン（確認＆修正実行）：</strong>
+            レポートの「確認待ち事項」を原本資料と照合し、修正方針に問題なければ
+            <strong>「承認します。実行して lint / test / build まで通してください」</strong>と指示する。
+          </li>
+        </ol>
+        <pre><span class="comment"># 最終チェック用コマンド（Antigravity 完了後に自分でも確認可能）</span>
+<span class="cmd">npm</span> run lint     <span class="comment"># ESLint：エラー・警告 0 であること</span>
+<span class="cmd">npm</span> run test     <span class="comment"># Vitest：全テスト通過（version と CHANGELOG 一致含む）</span>
+<span class="cmd">npm</span> run build    <span class="comment"># TypeScript 型チェック＋本番ビルド＋dist/sw.js 生成</span></pre>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head">
+        <div class="step-head-left">
+          <span class="step-pill">STEP 7</span>
+          <h2 class="step-title">GitHub へ Push → Vercel で公開 ＆ スマホ PWA 登録</h2>
+        </div>
+        <span class="step-tag">公開＆実機確認</span>
+      </div>
+      <div class="step-body">
+        <ol>
+          <li>
+            <strong>GitHub へ Push（ローカルの完成版を反映）：</strong>
+            <pre><span class="cmd">git</span> status --short          <span class="comment"># _materials/ が含まれていないことを確認</span>
+<span class="cmd">git</span> add -A
+<span class="cmd">git</span> commit -m <span class="comment">"新科目サイト初期公開 (v1.0.0)"</span>
+<span class="cmd">git</span> push -u origin main</pre>
+          </li>
+          <li>
+            <strong>Vercel で新規デプロイ：</strong>
+            <ul>
+              <li>Vercel ダッシュボードで <strong>「Add New…」→「Project」</strong> を開く。</li>
+              <li>GitHub から作成した <code>&lt;新科目リポジトリ名&gt;</code> を選び <strong>「Import」</strong>。</li>
+              <li>Framework Preset（<code>Vite</code>）・Build Command（<code>npm run build</code>）・Output Directory（<code>dist</code>）は自動検出のまま <strong>「Deploy」</strong>。</li>
+              <li>数分で <code>https://&lt;プロジェクト名&gt;.vercel.app/</code> が公開される。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>スマホのホーム画面に追加（オフライン PWA）：</strong>
+            <ul>
+              <li><strong>iPhone（Safari）：</strong> 公開 URL を開く → 共有ボタン → <strong>「ホーム画面に追加」</strong>。</li>
+              <li><strong>Android（Chrome）：</strong> 公開 URL を開く → 右上メニュー → <strong>「アプリをインストール」/「ホーム画面に追加」</strong>。</li>
+              <li>一度オンラインで開いておけば、試験直前のオフライン環境でも KaTeX 数式を含めて閲覧可能。</li>
+            </ul>
+          </li>
+        </ol>
+        <div class="callout callout-info">
+          <strong>Vercel 自動デプロイの注意：</strong> GitHub 連携直後や再 push 時にまれに Vercel 側でビルドが走らないことがあります。
+          反映されない場合は Vercel ダッシュボードの <strong>Deployments →「Redeploy」</strong>（または Antigravity の Vercel 連携）から再デプロイしてください。
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head teal">
+        <div class="step-head-left">
+          <span class="step-pill">運用ルール</span>
+          <h2 class="step-title">公開後の継続更新・バージョン履歴同期ルール（AGENTS.md）</h2>
+        </div>
+        <span class="step-tag">修正時は毎回セット</span>
+      </div>
+      <div class="step-body">
+        <p>
+          誤植修正や過去問追加などでリポジトリを更新するときは、同梱の <code>AGENTS.md</code> に従い
+          必ず以下 3 点をセットで更新します（Antigravity に依頼すれば自動で実施されます）。
+        </p>
+        <ol style="margin-bottom: 3px">
+          <li>
+            <code>package.json</code> および <code>package-lock.json</code>（ルート・<code>packages[""]</code>）の <code>version</code> を更新
+            （軽微な修正：パッチ <code>1.0.1</code> ／ 機能追加・まとまった改善：マイナー <code>1.1.0</code>）。
+          </li>
+          <li><code>src/data/changelog.ts</code> の <code>CHANGELOG</code> 先頭に同一バージョンの履歴エントリを追加。</li>
+          <li>
+            <code>npm run test</code> を実行し、<code>src/__tests__/changelog.test.ts</code>（バージョン一致検査）が通過することを確認して
+            <code>git push</code>。
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>試験対策 Webアプリ 作成・公開マニュアル（パターンA：GitHub Template 方式）</span>
+      <span>4 / 5</span>
+    </div>
+
+    <!-- ==================== PAGE 5 ==================== -->
+    <div class="page-break"></div>
+    <div class="page-header">
+      <strong>試験対策 Webアプリ 作成・公開マニュアル（GitHub Template 方式）</strong>
+      <span>巻末リファレンス：チェックリスト・トラブル対策</span>
+    </div>
+
+    <div class="section-title">公開前チェックリスト（全 8 項目）</div>
+    <ul class="checklist">
+      <li>
+        <span class="chk-box"></span>
+        <span><span class="chk-num">1.</span> <code>storagePrefix</code> が他科目と被らない一意な値になっている（<code>siteConfig.ts</code>）。</span>
+      </li>
+      <li>
+        <span class="chk-box"></span>
+        <span><span class="chk-num">2.</span> <code>_materials/</code> が <code>git status</code> に出ず、GitHub に上がっていない。</span>
+      </li>
+      <li>
+        <span class="chk-box"></span>
+        <span><span class="chk-num">3.</span> 講義・教授の独自ルール（安全率・係数・記号・丸め）が資料どおり維持されている。</span>
+      </li>
+      <li>
+        <span class="chk-box"></span>
+        <span><span class="chk-num">4.</span> 数式に生テキスト <code>$...$</code> の残りや、同一文字の記号混同がない。</span>
+      </li>
+      <li>
+        <span class="chk-box"></span>
+        <span><span class="chk-num">5.</span> スマホ幅で横長 SVG・数表がスクロールでき、文字切れ・重なりがない。</span>
+      </li>
+      <li>
+        <span class="chk-box"></span>
+        <span><span class="chk-num">6.</span> 演習モード ON 時に解答・キーワードが隠れ、<code>extraTool</code> は操作できる。</span>
+      </li>
+      <li>
+        <span class="chk-box"></span>
+        <span><span class="chk-num">7.</span> A4 縦の印刷プレビューで改ページ・<code>thead</code> 繰り返し・背景色が綺麗に出る。</span>
+      </li>
+      <li>
+        <span class="chk-box"></span>
+        <span><span class="chk-num">8.</span> <code>npm run lint</code> / <code>npm run test</code> / <code>npm run build</code> がすべて成功している。</span>
+      </li>
+    </ul>
+
+    <div class="section-title">トラブルシューティング早見表</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 28%">症状・エラー</th>
+          <th style="width: 30%">よくある原因</th>
+          <th style="width: 42%">対処方法</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>別科目の復習マークが表示される</strong></td>
+          <td><code>src/config/siteConfig.ts</code> の <code>storagePrefix</code> が重複</td>
+          <td>科目ごとに固有の文字列（例：<code>zairikigaku_2026</code>）へ変更し再ビルド</td>
+        </tr>
+        <tr>
+          <td><strong><code>changelog.test.ts</code> が失敗する</strong></td>
+          <td><code>package.json</code> と <code>CHANGELOG[0].version</code> の不一致</td>
+          <td><code>package.json</code>・<code>package-lock.json</code>・<code>src/data/changelog.ts</code> の3点を同一バージョンに揃える</td>
+        </tr>
+        <tr>
+          <td><strong>iPhone ホーム画面 PWA で印刷できない</strong></td>
+          <td>iOS WebKit の仕様でスタンドアロン PWA では <code>window.print()</code> が無効</td>
+          <td>アプリ内蔵の印刷ガイドから <strong>「Safariで開く（<code>?autoprint=1</code>）」</strong> を使って Safari 側から印刷する</td>
+        </tr>
+        <tr>
+          <td><strong>PowerShell で <code>&amp;&amp;</code> が構文エラーになる</strong></td>
+          <td>Windows PowerShell 5.1 は <code>&amp;&amp;</code> / <code>||</code> 非対応</td>
+          <td>コマンドを1行ずつ実行するか、<code>; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE };</code> で繋ぐ</td>
+        </tr>
+        <tr>
+          <td><strong><code>dist/sw.js</code> に不要フォントや重複がある</strong></td>
+          <td><code>vite.config.ts</code> の PWA 設定変更で <code>.woff</code> / <code>.ttf</code> が混入</td>
+          <td>テンプレート標準の <code>woff2</code> 限定 <code>globPatterns</code>・<code>includeAssets: []</code>・<code>includeManifestIcons: false</code> を維持</td>
+        </tr>
+        <tr>
+          <td><strong><code>git push</code> 後に Vercel が更新されない</strong></td>
+          <td>GitHub Webhook の遅延または未トリガー</td>
+          <td>Vercel の Deployments タブから最新コミットを Redeploy する</td>
+        </tr>
+        <tr>
+          <td><strong><code>node:fs</code> の型エラーが出る</strong></td>
+          <td>テンプレートに <code>@types/node</code> が未導入</td>
+          <td>Vitest でソース文字列を検証するときは <code>import raw from '... ?raw'</code> を使用する</td>
+        </tr>
+        <tr>
+          <td><strong>数表や図の一部が判別できない</strong></td>
+          <td>PDF解像度不足・Gemini 要約による省略</td>
+          <td>該当ページを <code>_materials/</code> に高解像度 PNG で置き、原本と直接照合して補完する</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="two-col" style="margin-top: 8px">
+      <div class="mini-card">
+        <h4>PROMPTS.md 早見表（使う順番）</h4>
+        <ol>
+          <li><strong>プロンプト 1</strong>：科目初期設定＆章構成（最初）</li>
+          <li><strong>プロンプト 0</strong>：Gemini 用 Markdown 原稿化（各章）</li>
+          <li><strong>プロンプト 2</strong>：計算・図解・条件分岐の章実装</li>
+          <li><strong>プロンプト 3</strong>：語句・基礎計算・一問一答の章実装</li>
+          <li><strong>プロンプト 4</strong>：公式シート・解法・頻出表の生成</li>
+          <li><strong>プロンプト 5</strong>：公開前の全面品質監査（レポート→修正）</li>
+        </ol>
+      </div>
+      <div class="mini-card">
+        <h4>テンプレート主要ファイルの場所</h4>
+        <ul>
+          <li><code>src/config/siteConfig.ts</code>：科目設定（単一ソース）</li>
+          <li><code>src/data/chaptersMeta.ts</code>：目次・章メタ定義</li>
+          <li><code>src/data/searchIndex.ts</code>：全章横断検索カタログ</li>
+          <li><code>src/data/stepGuideData.tsx</code>：ステップ解法データ</li>
+          <li><code>src/data/referenceTablesData.tsx</code>：頻出表データ</li>
+          <li><code>src/data/changelog.ts</code>：変更履歴（必須同期）</li>
+          <li><code>docs/manual.html</code>：本 PDF の編集用ソース</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-navy" style="margin-top: 6px">
+      <strong>本 PDF の再生成方法：</strong>
+      <code>docs/manual.html</code> を編集後、PowerShell で Chrome ヘッドレス（別プロファイル）を実行して上書きします：
+      <pre style="margin-top: 4px; margin-bottom: 0; font-size: 7.2pt; line-height: 1.4"><span class="cmd">$tmp</span> = Join-Path $env:TEMP <span class="comment">"chrome-pdf-profile"</span>
+<span class="cmd">Start-Process</span> <span class="comment">"C:\Program Files\Google\Chrome\Application\chrome.exe"</span> -Wait -NoNewWindow -ArgumentList @(
+  <span class="comment">"--headless=new"</span>, <span class="comment">"--disable-gpu"</span>, <span class="comment">"--no-pdf-header-footer"</span>, <span class="comment">"--user-data-dir=$tmp"</span>,
+  <span class="comment">"--print-to-pdf=c:\Users\kenta\antigravity\projects\study-app-template\MANUAL.pdf"</span>,
+  <span class="comment">"file:///c:/Users/kenta/antigravity/projects/study-app-template/docs/manual.html"</span>
+)</pre>
+    </div>
+
+    <div class="footer-note">
+      <span>試験対策 Webアプリ 作成・公開マニュアル（パターンA：GitHub Template 方式）｜v1.0.2 準拠</span>
+      <span>5 / 5</span>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,342 @@
+@import 'katex/dist/katex.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f8fafc;
+    color: #1e293b;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    overflow-x: clip;
+  }
+}
+
+/* KaTeX ブロック数式：スマホ画面でもはみ出さず横スクロール可能にする */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+  margin: 0.5rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* SVG図解内の数学変数（イタリックセリフ体） */
+svg .math-var {
+  font-family: 'Times New Roman', Georgia, serif;
+  font-style: italic;
+}
+
+/* 演習モード 解答ぼかし制御 */
+.practice-blur {
+  filter: blur(8px);
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.practice-blur:hover {
+  filter: blur(5px);
+}
+
+/* アクセシビリティ補強オーバーレイ併用時のぼかし領域（選択・誤操作防止） */
+.practice-mask-content {
+  filter: blur(8px);
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+  transition: filter 0.2s ease;
+}
+
+.group\/mask:hover .practice-mask-content {
+  filter: blur(5px);
+}
+
+.practice-revealed {
+  filter: blur(0);
+  transition: filter 0.2s ease;
+}
+
+/* タブバー等の細めスクロールバー */
+.thin-scrollbar::-webkit-scrollbar {
+  height: 4px;
+  width: 5px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+
+/* 検索・復習リストからのジャンプ先ハイライト演出 */
+@keyframes jumpHighlightPulse {
+  0% {
+    box-shadow:
+      0 0 0 4px rgba(245, 158, 11, 0.8),
+      0 10px 25px -5px rgba(245, 158, 11, 0.28);
+    background-color: rgba(254, 243, 199, 0.55);
+  }
+  55% {
+    box-shadow:
+      0 0 0 4px rgba(245, 158, 11, 0.45),
+      0 4px 12px -2px rgba(245, 158, 11, 0.14);
+    background-color: rgba(254, 249, 195, 0.3);
+  }
+  100% {
+    box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+    background-color: #ffffff;
+  }
+}
+
+.search-jump-highlight {
+  animation: jumpHighlightPulse 2.6s ease-out forwards;
+  border-color: #f59e0b !important;
+}
+
+/* A4印刷用スタイル（公式シートを崩さず出力） */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 9mm 10mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 9pt;
+    overflow: visible !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .app-root {
+    display: block !important;
+    min-height: auto !important;
+  }
+
+  header,
+  footer,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    display: block !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .app-shell-container {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  .formula-sheet-root {
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .formula-sheet-root .formula-chapter-section {
+    display: block !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    padding: 8px 10px !important;
+  }
+
+  .formula-page-break-chapters
+    .formula-chapter-section
+    + .formula-chapter-section {
+    break-before: page !important;
+    page-break-before: always !important;
+    margin-top: 0 !important;
+  }
+
+  .formula-section-heading,
+  h2,
+  h3,
+  h4,
+  h5 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .formula-card,
+  .formula-table-wrap,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .formula-card {
+    padding: 6px 8px !important;
+  }
+
+  .formula-print-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+
+  .formula-print-span-2 {
+    grid-column: span 2 / span 2 !important;
+  }
+
+  .formula-table-wrap {
+    overflow: visible !important;
+  }
+
+  .formula-print-table {
+    width: 100% !important;
+    font-size: 7.4pt !important;
+    table-layout: auto !important;
+  }
+
+  .formula-print-table th,
+  .formula-print-table td {
+    white-space: normal !important;
+    padding: 3px 4px !important;
+  }
+
+  .katex-display {
+    overflow: visible !important;
+    font-size: 0.82em !important;
+    margin: 0.14rem 0 !important;
+    padding: 0.05rem 0 !important;
+  }
+
+  .katex {
+    font-size: 0.95em;
+  }
+
+  .practice-blur,
+  .practice-mask-content {
+    filter: none !important;
+  }
+
+  /* 再現性ステップ解法まとめ（全8分野・A4縦高密度レイアウト） */
+  .step-guide-root {
+    display: block !important;
+    overflow: visible !important;
+    font-size: 9pt;
+  }
+
+  .step-guide-root .step-guide-field {
+    display: block !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    padding: 7px 10px !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .step-guide-page-break-fields .step-guide-field + .step-guide-field {
+    break-before: page !important;
+    page-break-before: always !important;
+    margin-top: 0 !important;
+  }
+
+  .step-guide-step,
+  .step-guide-formula-box,
+  .step-guide-caution-box,
+  .step-guide-mini-table {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .step-guide-root .katex-display {
+    overflow: visible !important;
+    font-size: 0.88em !important;
+    margin: 0.16rem 0 !important;
+    padding: 0.05rem 0 !important;
+  }
+
+  .step-guide-root .katex {
+    font-size: 0.94em;
+  }
+
+  .step-guide-mini-table table {
+    width: 100% !important;
+    font-size: 7.6pt !important;
+  }
+
+  .step-guide-mini-table th,
+  .step-guide-mini-table td {
+    white-space: normal !important;
+    padding: 3px 5px !important;
+  }
+
+  /* 頻出表（全16数表・A4縦印刷＆複数ページ見出し繰り返し） */
+  .ref-tables-root {
+    display: block !important;
+    overflow: visible !important;
+    font-size: 8.5pt;
+  }
+
+  .ref-table-card {
+    display: block !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .ref-table-card-compact {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .ref-table-card-large thead {
+    display: table-header-group !important;
+  }
+
+  .ref-table-card-large tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .ref-table-card .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  .ref-table-sticky-col {
+    position: static !important;
+    left: auto !important;
+    box-shadow: none !important;
+  }
+
+  .ref-tables-page-break .ref-table-card + .ref-table-card {
+    break-before: page !important;
+    page-break-before: always !important;
+    margin-top: 0 !important;
+  }
+
+  .ref-table-card table {
+    width: 100% !important;
+    font-size: 7.1pt !important;
+    border-collapse: collapse !important;
+  }
+
+  .ref-table-card th,
+  .ref-table-card td {
+    white-space: normal !important;
+    padding: 2.5px 4px !important;
+  }
+}
